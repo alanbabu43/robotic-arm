@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otto Robot - Nextgen Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1cb398;
+            --dark-color: #293b4f;
+            --light-bg: #f5f7fa;
+            --code-bg: #1e293b;
+            --text-color: #3b4e63;
+            --secondary-color: #314c81;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Article Header */
+        .article-header {
+            margin-bottom: 30px;
+        }
+
+        .article-header h1 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: #777;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            margin: 10px 0 15px 20px;
+            font-size: 1.05rem;
+        }
+
+        .section ul li {
+            margin-bottom: 6px;
+        }
+
+        .section img {
+            width: 100%;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+            height: 0;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Code Block */
+        .code-block {
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Download Buttons */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--dark-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .article-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--dark-color);
+            color: #d1d5db;
+            padding: 50px 20px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .footer-col h3 {
+            color: #fff;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-col p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col p i {
+            color: var(--primary-color);
+            width: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #d1d5db;
+            font-size: 1.2rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Footer Form */
+        .footer-col form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col form input,
+        .footer-col form textarea {
+            padding: 10px 14px;
+            border-radius: 5px;
+            border: 1px solid #374151;
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .footer-col form input:focus,
+        .footer-col form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .footer-submit-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .footer-submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .footer-submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.PNG" alt="Nextgen Pro Logo" style="height: 40px; width: auto; border-radius: 4px;">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="arm.html">Robotic Arm</a></li>
+                <li><a href="otto.html" class="active">Otto Robot</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main class="content">
+            <div class="article-header">
+                <h1>Otto Robot</h1>
+            </div>
+
+            <!-- Project Overview -->
+            <div class="section">
+                <h2>Project Overview</h2>
+                <p>Otto is truly Opensource; it means the hardware is easily discerned so that others can make it,
+                    Arduino compatible, 3D printable and customizable, the perfect opportunity to build and have your
+                    very first robot, learn robotics and have fun.</p>
+                <p>Otto is more than just a robot toy; the act of building and coding your own Otto will create an
+                    emotional attachment between you and him. It will bring children and people closer to technology,
+                    since the builders will learn the logical connection between code and action, and by assembling it
+                    they will understand how its components and electronics work.</p>
+                <p>In short, it is the ideal companion for developing STEAM skills: by building it, children exercise
+                    mathematical thinking, reinforce their technological and physical knowledge and enhance abilities
+                    such as problem solving and creativity. Through play and experimentation, children can learn about a
+                    technological product in a fun and educational way.</p>
+                <p>Thanks to Zowi for the code, BoB the BiPed for the inspiration, and Rafael Lopez for the servo
+                    calibration tools.</p>
+            </div>
+
+            <!-- Preparing for Assembly -->
+            <div class="section">
+                <h2>Preparing for Assembly</h2>
+                <p>Gather all the off-the-shelf hardware parts that you'll need for this assembly. Then you only need
+                    to 3D print 6 parts in total:</p>
+                <ul>
+                    <li>3D printed head</li>
+                    <li>3D printed body</li>
+                    <li>3D printed leg (x2)</li>
+                    <li>3D printed foot (x2)</li>
+                </ul>
+                <p>Check the 3D printed files folder for instructions on how to do this.</p>
+                <img src="component.png" alt="Otto Robot Components">
+                <a href="#" class="download-btn"><i class="fas fa-download"></i> Download STL Files</a>
+            </div>
+
+            <!-- Foot Servo Assembly -->
+            <div class="section">
+                <h2>Foot Servo Assembly</h2>
+                <p>Take the other 2 micro servos put them in the defined locations in the 3D printed body and
+                    fix them only with the pointed screws.</p>
+                <img src="part.png" alt="Foot Servo Assembly">
+            </div>
+
+            <!-- Foot Servo Assembly -->
+            <div class="section">
+                <h2>Fix servos to the main body</h2>
+                <p>Put the micro servo inside the feet and then push it inside; if it is too hard, clean the area more
+                    with a cutter. It is very important to check that the servo is able to rotate at least 90 degrees
+                    towards each side. After checking the movement, use only the small screw to fix it.</p>
+                <img src="fixing.png" alt="Foot Servo Assembly">
+            </div>
+
+            <!-- Foot Servo Assembly -->
+            <div class="section">
+                <h2>Fix legs to the main body</h2>
+                <p>Connect the legs to the hub of the micro servo. It is important to check if the legs are able
+                    to rotate 90 degrees towards each side with respect to the body. Refer to the guide below
+                    for an indication on how it should work:</p>
+                <img src="leg.png" alt="Foot Servo Assembly">
+            </div>
+
+            <!-- Foot Servo Assembly -->
+            <div class="section">
+                <h2>Fix feet to the legs</h2>
+                <p>Take care of the cables by fixing the feet as showed in the illustration. The cables will go
+                    inside the slots of the body, passing first through the hole of the legs.</p>
+                <img src="foot.png" alt="Foot Servo Assembly">
+                <p>Once they are in right position use the pointed screws to fix them from the back.</p>
+            </div>
+
+            <!-- Foot Servo Assembly -->
+            <div class="section">
+                <h2>Head assembly</h2>
+                <p>Starting with the ultrasound sensor, it is important to push it as closer to the edge of the
+                    head as much as you can. This means that the "eyes" should be protruding as much as
+                    possible. After putting together the arduino and the shield, you should insert both boards
+                    diagonally making sure the USB connector is aligned with the hole in the 3D printed head,
+                    then use the last 2 pointed screws to fix it</p>
+                <img src="head.png" alt="Foot Servo Assembly">
+            </div>
+
+            <!-- Foot Servo Assembly -->
+            <div class="section">
+                <h2>Electric connections</h2>
+                <p>You can weld the battery holder positive cable to Vin in the board and negative to any
+                    GND, nonetheless, you should check the circuits with the USB cable before inserting the
+                    AA batteries.Prepare the breadboard cables and buzzer, then follow the diagram pins
+                    numbers and make sure to put them in the right position. Check this diagram to make sure
+                    the connections are done correctly</p>
+                <img src="final.png" alt="Foot Servo Assembly">
+            </div>
+
+            <div class="section">
+                <h2>Software</h2>
+                <p>Once the head is snapped in, prepare to upload the code.</p>
+                <li> Download & install the Arduino software</li>
+                <li>Copy the Oscillator libraries to C:\\Users\\user\\Documents\\Arduino\\libraries (or wherever your
+                    library folder is installed)</li>
+                <li>Connect your Otto through USB (your computer should install the drivers)</li>
+                <li>Finally open & upload any of the Arduino sketches available under the software folder to your
+                    Arduino Nano</li>
+                <li>Otto is ready to dance!</li>
+            </div>
+
+            <!-- Arduino Code -->
+            <div class="section">
+                <h2>Arduino Code</h2>
+                <p>Below is the Arduino code used to read the Bluetooth data and move the servos accordingly. Make sure
+                    to install the <code>Servo.h</code> library before uploading.</p>
+
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode()"><i class="fas fa-copy"></i> Copy</button>
+                    <pre>
+<code>#include &lt;Otto.h&gt;
+//----------------------------------------------------------------
+//-- Otto All moves test
+//-- Otto DIY invests time and resources providing open source code and hardware, 
+//-- please support by purchasing kits from https://www.ottodiy.com/
+//-- Make sure to have installed all libraries: https://github.com/OttoDIY/OttoDIYLib
+//-----------------------------------------------------------------
+Otto Otto;  //This is Otto!
+#define TRIG_PIN 8
+#define ECHO_PIN 9
+#define LeftLeg 2 
+#define RightLeg 3
+#define LeftFoot 4 
+#define RightFoot 5 
+#define Buzzer  13 
+#define DIN A3 // Data In pin
+#define CS A2  // Chip Select pin
+#define CLK A1 // Clock pin
+#define Orientation 1 // 8x8 LED Matrix orientation  Top  = 1, Bottom = 2, Left = 3, Right = 4 
+
+///////////////////////////////////////////////////////////////////
+//-- Setup ------------------------------------------------------//
+///////////////////////////////////////////////////////////////////
+void setup(){
+  
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  randomSeed(analogRead(A5));    // Seed the random number generator
+  Otto.init(LeftLeg, RightLeg, LeftFoot, RightFoot, true, Buzzer); //Set the servo pins and Buzzer pin
+  Otto.initMATRIX( DIN, CS, CLK, Orientation);
+  Otto.sing(S_connection); //Otto wake up!
+  Otto.home();
+    delay(50);
+  Otto.playGesture(OttoHappy);
+}
+long getDistance()
+{
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+
+  digitalWrite(TRIG_PIN, LOW);
+
+  long duration = pulseIn(ECHO_PIN, HIGH, 30000);
+
+  long distance = duration * 0.034 / 2;
+
+  return distance;
+}
+
+///////////////////////////////////////////////////////////////////
+//-- Principal Loop ---------------------------------------------//
+///////////////////////////////////////////////////////////////////
+void loop()
+{
+  long distance = getDistance();
+
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+
+  // F - Forward
+  if(distance > 15)
+  {
+    Serial.println("F - Forward");
+    Otto.walk(2,1000,1);
+  }
+
+
+  // L/R - Avoid obstacle
+  else if(distance >= 10 && distance <= 15)
+  {
+    Serial.println("Obstacle 10-15cm");
+
+    Otto.home();
+    delay(100);
+
+    if(random(0,2)==0)
+    {
+      Serial.println("L - Left");
+      Otto.turn(2,1000,1);
+    }
+    else
+    {
+      Serial.println("R - Right");
+      Otto.turn(2,1000,-1);
+    } c  
+
+    Otto.home();
+    delay(100);
+  }
+
+
+  // B - Backward
+  else
+  {
+    Serial.println("B - Backward");
+
+    Otto.walk(2,1000,-1);
+
+    Otto.home();
+    delay(100);
+
+    if(random(0,2)==0)
+    {
+      Serial.println("L - Escape Left");
+      Otto.turn(2,1000,1);
+    }
+    else
+    {
+      Serial.println("R - Escape Right");
+      Otto.turn(2,1000,-1);
+    }
+
+    Otto.home();
+    delay(100);
+  }
+}</code>
+                    </pre>
+
+                </div><br><br><br><br>
+
+            </div>
+
+
+        </main>
+    </div>
+
+    <script>
+        function copyCode() {
+            const code = document.querySelector('.code-block code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                }, 2000);
+            });
+        }
+    </script>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col col-brand">
+                <img src="logo.PNG" alt="Nextgen Pro Logo"
+                    style="height: 50px; width: auto; border-radius: 4px; margin-bottom: 15px;">
+                <p>Empowering makers with high-quality Arduino and robotics tutorials.</p>
+            </div>
+            <div class="footer-col col-contact">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-envelope"></i>info@nextgenpro.in</p>
+                <p><i class="fas fa-map-marker-alt"></i>metro pillar 509,near Palarivattom,Ernakulam,682025</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nextgen Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

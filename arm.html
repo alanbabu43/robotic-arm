@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIY Arduino Robot Arm with Smartphone Control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1cb398;
+            --dark-color: #293b4f;
+            --light-bg: #f5f7fa;
+            --code-bg: #1e293b;
+            --text-color: #3b4e63;
+            --secondary-color: #314c81;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Article Header */
+        .article-header {
+            margin-bottom: 30px;
+        }
+
+        .article-header h1 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: #777;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .section img {
+            width: 100%;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+            height: 0;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Code Block */
+        .code-block {
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Download Buttons */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--dark-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Sidebar Widgets */
+        .widget {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .widget h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .recent-post {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .recent-post img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .recent-post h4 {
+            font-size: 0.95rem;
+            color: var(--dark-color);
+        }
+
+        .recent-post p {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                display: none;
+                /* Simplified for mobile */
+            }
+
+            .article-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--dark-color);
+            color: #d1d5db;
+            padding: 50px 20px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .footer-col h3 {
+            color: #fff;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-col p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col p i {
+            color: var(--primary-color);
+            width: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #d1d5db;
+            font-size: 1.2rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Footer Form */
+        .footer-col form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col form input,
+        .footer-col form textarea {
+            padding: 10px 14px;
+            border-radius: 5px;
+            border: 1px solid #374151;
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .footer-col form input:focus,
+        .footer-col form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .footer-submit-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .footer-submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .footer-submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.PNG" alt="Nextgen Pro Logo" style="height: 40px; width: auto; border-radius: 4px;">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="arm.html" class="active">Robotic Arm</a></li>
+                <li><a href="otto.html">Otto Robot</a></li>
+                <!--li><a href="#">Projects</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#contact">Contact</a></li-->
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main class="content">
+            <!-- Article Header -->
+            <h1 style="text-align: center; font-weight: bold;">Arduino Robot Arm</h1>
+            <!-- Video Section -->
+            <div class="section">
+                <h2>Project Overview</h2>
+                <p>Using the sliders in the app we can manually control the movement of each servo or axis of the robot
+                    arm. Also using the “Save” button we can record each position or step and then the robot arm can
+                    automatically run and repeat these steps. With the same button we can pause the automatic operation
+                    as well as reset or delete all steps so that we can record new ones.</p>
+            </div>
+
+            <div class="section">
+                <h2>Arduino Robot Arm 3D Model</h2>
+                <p>To begin with, I designed the Robot Arm using Solidworks 3D modeling software. The arm has 5 degrees
+                    of freedom.</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\robotic arm.jpeg" alt="Arduino Robot Arm">
+                <p>For the first 3 axis, the waist, the shoulder and the elbow, I used the MG996R servos, and for the
+                    other 2 axis, the wrist roll and wrist pitch, as well as the gripper I used the smaller SG90 micro
+                    servos.You can get this 3D model, as well as the STL files for 3D Printing from Cults3D.</p>
+            </div>
+
+            <!-- 3D Model Section -->
+            <div class="section">
+                <h2>3D Printing the Robot Arm</h2>
+                <p>Using my new 3D Printer, Creality CR-10, I 3D printed all of the parts for the Arduino robot arm.</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\3D print.jpeg" alt="3D Printed Robot Arm Parts">
+                <p>I had all of the parts for the Arduino Robot Arm ready in just several hours.</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\parts.jpeg" alt="3D Printed Robot Arm Parts">
+                <p>Read more: Top 15 Must-Have 3D Printer Accessories and Tools</p>
+                <a href="#" class="download-btn"><i class="fas fa-download"></i> Download STL Files</a>
+            </div>
+
+            <!-- Assembling the Robot Arm -->
+            <div class="section">
+                <h2>Assembling the Robot Arm</h2>
+                <p>Ok, so at this point we are ready to assemble the robot arm. I started with the base on which I
+                    attached the first servo motor using the screws included in its package. Then on the output shaft of
+                    the servo I secured a round horn a bolt</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\Assemble1.jpeg" alt="Circuit Schematic">
+                <p>And on top of it I placed the upper part and secured it using two screws.</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\Assemble2.jpeg" alt="Circuit Schematic">
+                <p>Here again first goes servo, then the round horn onto the next part, and then they are secured to
+                    each other using the bolt on the output shaft.</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\Assemble3.jpeg" alt="Circuit Schematic">
+                <p>We can notice here that at the shoulder axis it is good idea to include some kind of spring or in my
+                    case I used a rubber band to give some help to the servo because this servo carries the whole weight
+                    of the rest of the arm as well as the payload.</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\Assemble4.jpeg" alt="Circuit Schematic">
+                <p>In similar way I continued to assemble the rest of the robot arm. As for the gripper mechanism I used
+                    some 4 millimeters bolts and nuts to assembly it.</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\Assemble5.jpeg" alt="Circuit Schematic">
+                <p>Finally I attached the gripper mechanism onto the last servo and the Arduino robot arm was completed.
+                </p>
+                <img src="C:\Users\navee\Downloads\robotic arm\Assemble6.jpeg" alt="Circuit Schematic">
+            </div>
+
+            <div class="section">
+                <h2>Arduino Robot Arm Circuit Diagram</h2>
+                <p>The next stage is connecting the electronics. The circuit diagram of this project is actually quite
+                    simple. We just need an Arduino board and a HC-05 Bluetooth module for communication with the
+                    smartphone. The control pins of the six servo motors are connected to six digital pins of the
+                    Arduino board.</p>
+                <img src="C:\Users\navee\Downloads\robotic arm\diagram.jpeg" alt="Circuit Diagram">
+                <p>For powering the servos we need 5V, but this must come from an external power source because the
+                    Arduino is not able to handle the amount of current that all of them can draw. The power source must
+                    be able to handle at least 2A of current. So once we have connected everything together we can move
+                    on to programing the Arduino and make the Android app.</p>
+                <p>You can get the components needed for this example from the links below:</p>
+                <ul>
+                    <li>MG996R Servo Motor……………………….…. Amazon / Banggood / AliExpress</li>
+                    <li>SG90 Micro Servo Motor ……..…….….……. Amazon / Banggood / AliExpress</li>
+                    <li>HC-05 Bluetooth Module ………………….… Amazon / Banggood / AliExpress</li>
+                    <li>Arduino Board ……………………………………. Amazon / Banggood / AliExpress</li>
+                    <li>5V 2A DC Power Supply ………………….….. Amazon / Banggood / AliExpress</li>
+                </ul>
+            </div>
+
+            <!-- Arduino Code -->
+            <div class="section">
+                <h2>Arduino Code</h2>
+                <p>Below is the Arduino code used to read the Bluetooth data and move the servos accordingly. Make sure
+                    to install the <code>Servo.h</code> library before uploading.</p>
+
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode()"><i class="fas fa-copy"></i> Copy</button>
+                    <pre>
+<code>#include &lt;Servo.h&gt;
+Servo servo[6];
+
+// M1-M6 pins
+const byte servoPins[6] = {10, 8, 9, 7, 6, 5};
+
+// START DEFAULT POSITION
+int startPosition[6] = {100, 90, 0, 0, 90, 90};
+
+// Current and target angles
+int currentAngle[6] = {100, 90, 0, 0, 90, 90};
+int targetAngle[6]  = {100, 90, 0, 0, 90, 90};
+
+// Speed settings
+int speedDelay = 25;
+
+void setup()
+{
+  Serial.begin(9600);
+
+  for (int i = 0; i < 6; i++)
+  {
+    servo[i].attach(servoPins[i]);
+
+    // Keep default position
+    servo[i].write(currentAngle[i]);
+  }
+
+  Serial.println("6DOF ARM READY");
+  Serial.println("START = DEFAULT POSITION");
+  Serial.println("Speed: S1 S2 S3");
+  Serial.println("Move: M1 120");
+
+  // -------- AUTO GO ON STARTUP --------
+  for (int i = 0; i < 6; i++)
+  {
+    targetAngle[i] = startPosition[i];
+  }
+
+  Serial.println("MOVING TO START POSITION");
+}
+
+void loop()
+{
+  readCommand();
+  moveServos();
+}
+
+void readCommand()
+{
+  if (Serial.available())
+  {
+    String cmd = Serial.readStringUntil('\n');
+
+    cmd.trim();
+    cmd.toUpperCase();
+
+    // GO COMMAND
+    if (cmd == "GO")
+    {
+      for (int i = 0; i < 6; i++)
+      {
+        targetAngle[i] = startPosition[i];
+      }
+
+      Serial.println("MOVING TO START POSITION");
+      return;
+    }
+
+    // SPEED CONTROL
+    if (cmd == "S1")
+    {
+      speedDelay = 10;
+      Serial.println("FAST SPEED");
+      return;
+    }
+
+    if (cmd == "S2")
+    {
+      speedDelay = 30;
+      Serial.println("MEDIUM SPEED");
+      return;
+    }
+
+    if (cmd == "S3")
+    {
+      speedDelay = 60;
+      Serial.println("SLOW SPEED");
+      return;
+    }
+
+    // SERVO CONTROL
+    if (cmd.charAt(0) == 'M')
+    {
+      int motor = cmd.charAt(1) - '1';
+
+      if (motor >= 0 && motor < 6)
+      {
+        int angle = cmd.substring(3).toInt();
+
+        // M1 LIMIT
+        if (motor == 0)
+        {
+          angle = constrain(angle, 100, 180);
+        }
+        else
+        {
+          angle = constrain(angle, 0, 180);
+        }
+
+        targetAngle[motor] = angle;
+
+        Serial.print("M");
+        Serial.print(motor + 1);
+        Serial.print(" TARGET ");
+        Serial.println(angle);
+      }
+    }
+  }
+}
+
+void moveServos()
+{
+  for (int i = 0; i < 6; i++)
+  {
+    if (currentAngle[i] < targetAngle[i])
+    {
+      currentAngle[i]++;
+      servo[i].write(currentAngle[i]);
+    }
+    else if (currentAngle[i] > targetAngle[i])
+    {
+      currentAngle[i]--;
+      servo[i].write(currentAngle[i]);
+    }
+  }
+
+  delay(speedDelay);
+}</code>
+                    </pre>
+
+                </div><br><br><br><br>
+
+            </div>
+
+
+    </div>
+
+    <script>
+        function copyCode() {
+            const code = document.querySelector('.code-block code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                }, 2000);
+            });
+        }
+    </script>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col col-brand">
+                <img src="logo.PNG" alt="Nextgen Pro Logo"
+                    style="height: 50px; width: auto; border-radius: 4px; margin-bottom: 15px;">
+                <p>Empowering makers with high-quality Arduino and robotics tutorials.</p>
+            </div>
+            <div class="footer-col col-contact">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-envelope"></i>info@nextgenpro.in</p>
+                <p><i class="fas fa-map-marker-alt"></i>metro pillar 509,near Palarivattom,Ernakulam,682025</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nextgen Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
