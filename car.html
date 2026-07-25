@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obstacle Avoiding Car - Nextgen Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1cb398;
+            --dark-color: #293b4f;
+            --light-bg: #f5f7fa;
+            --code-bg: #1e293b;
+            --text-color: #3b4e63;
+            --secondary-color: #314c81;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Article Header */
+        .article-header {
+            margin-bottom: 30px;
+        }
+
+        .article-header h1 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: #777;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .section ul {
+            margin: 10px 0 15px 20px;
+            font-size: 1.05rem;
+        }
+
+        .section ul li {
+            margin-bottom: 6px;
+        }
+
+        .section img {
+            width: 100%;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+            height: 0;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Code Block */
+        .code-block {
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Download Buttons */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--dark-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .article-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: var(--dark-color);
+            color: #d1d5db;
+            padding: 50px 20px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .footer-col h3 {
+            color: #fff;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-col p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col p i {
+            color: var(--primary-color);
+            width: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #d1d5db;
+            font-size: 1.2rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Footer Form */
+        .footer-col form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col form input,
+        .footer-col form textarea {
+            padding: 10px 14px;
+            border-radius: 5px;
+            border: 1px solid #374151;
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .footer-col form input:focus,
+        .footer-col form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .footer-submit-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .footer-submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .footer-submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.PNG" alt="Nextgen Pro Logo" style="height: 40px; width: auto; border-radius: 4px;">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="arm.html">Robotic Arm</a></li>
+                <li><a href="otto.html">Otto Robot</a></li>
+                <li><a href="car.html" class="active">Obstacle Avoiding Car</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main class="content">
+            <div class="article-header">
+                <h1>Obstacle Avoiding Car</h1>
+            </div>
+
+            <!-- Project Overview -->
+            <div class="section">
+                <h2>Project Overview</h2>
+                <p>The Obstacle Avoiding Car is a beginner-friendly Arduino robotics project built around an
+                    ultrasonic distance sensor and a two-motor differential drive chassis. As the car moves
+                    forward, it continuously measures the distance to whatever is ahead; the moment something
+                    blocks its path, it stops, reverses a little, checks which side is clearer, and steers
+                    itself around the obstacle.</p>
+                <p>It's a compact, hands-on introduction to sensing, decision-making and motor control, and it
+                    doesn't need any 3D printed parts to get started &mdash; a basic two-wheel-drive chassis kit
+                    is enough. Building it teaches the core loop behind almost every autonomous robot: sense,
+                    decide, act.</p>
+                <p>This project is ideal for STEAM learners: it combines circuit wiring, sensor logic and
+                    programming in a single, satisfying build that you can see and test immediately.</p>
+            </div>
+
+            <!-- Preparing for Assembly -->
+            <div class="section">
+                <h2>Preparing for Assembly</h2>
+                <p>Gather all the off-the-shelf hardware parts you'll need for this build. Nothing here needs to
+                    be 3D printed &mdash; a standard two-wheel-drive chassis kit works fine:</p>
+                <ul>
+                    <li>ESP32</li>
+                    <li>1Expansion board ESP32</li>
+                    <li>L293 dual H-bridge motor driver module</li>
+                    <li>2x DC 12V gear motors with wheels (chassis kit)</li>
+                    <li>2x dummy wheels </li>
+                    <li>HC-SR04 ultrasonic distance sensor</li>
+                    <li>DC female jack</li>
+                    <li>DC switch</li>
+                    <li>12V adapter</li>
+                    <li>Jumper wires and a small breadboard or perfboard</li>
+                </ul>
+                <p>Check the wiring diagram below before powering anything on.</p>
+                <img src="car_part.jpeg" alt="Obstacle Avoiding Car Components">
+            </div>
+
+            <!-- Chassis Assembly -->
+            <div class="section">
+                <h2>Chassis Assembly</h2>
+                <p>Fix both DC gear motors to the chassis plate and attach the wheels. Add the caster wheel at
+                    the front (or back) so the car has a third point of contact and stays level. Route the
+                    motor wires up through the chassis so they're out of the way of the wheels before you
+                    start wiring the driver board.</p>
+                <img src="assembly_car.jpeg" alt="Obstacle Avoiding Car Chassis Assembly">
+            </div>
+
+            <!-- Motor Driver -->
+            <div class="section">
+                <h2>Mounting the Motor Driver</h2>
+                <p>Fix the L293 motor driver board to the chassis with standoffs so it doesn't short against
+                    the metal or acrylic base. Connect the left motor to OUT1/OUT2 and the right motor to
+                    OUT3/OUT4. Double-check polarity on both motors &mdash; if a wheel spins the wrong way
+                    later, it's quicker to swap the two wires than to change the code.</p>
+                <img src="car_motor.jpeg" alt="L293 Motor Driver Mounting">
+            </div>
+
+            <!-- Sensor & Servo -->
+            <div class="section">
+                <h2>Mounting the Ultrasonic Sensor</h2>
+                <p>Fix the HC-SR04 sensor to the front of the chassis, facing forward and as close to the front
+                    edge as possible. Since the sensor is fixed in place rather than mounted on a servo, keep
+                    it centered on the chassis so both sides of the car have equal clearance for the turn
+                    maneuver.</p>
+                <img src="final_car.jpeg" alt="Ultrasonic Sensor Mounting">
+            </div>
+
+            <!-- Electric connections -->
+            <div class="section">
+                <h2>Electric Connections</h2>
+                <p>Wire the L293 control pins to the ESP32: ENA &rarr; GPIO32, IN1 &rarr; GPIO33, IN2 &rarr;
+                    GPIO25, IN3 &rarr; GPIO26, IN4 &rarr; GPIO27, ENB &rarr; GPIO14. Wire the HC-SR04 with
+                    TRIG &rarr; GPIO5 and ECHO &rarr; GPIO18. Power the L293's motor terminals from the 12V
+                    adapter through the DC jack and switch, and make sure the ESP32, L293 and power supply all
+                    share a common ground &mdash; this is the step most builds get wrong. Check everything over
+                    USB before switching over to the 12V adapter.</p>
+                <img src="wiring.png" alt="Obstacle Avoiding Car Wiring Diagram">
+            </div>
+
+            <div class="section">
+                <h2>Software</h2>
+                <p>Once everything is wired up, prepare to upload the code.</p>
+                <ul>
+                    <li>Download &amp; install the Arduino IDE</li>
+                    <li>Add ESP32 board support via the Boards Manager (search for "esp32" and install the
+                        package by Espressif Systems, version 2.0.1 or later)</li>
+                    <li>Connect the car through USB (your computer should install the drivers)</li>
+                    <li>Open the sketch below in the Arduino IDE, select your ESP32 Dev Module under Tools &gt;
+                        Board, and upload it</li>
+                    <li>Lift the car off the ground for the first test run and confirm both wheels drive
+                        forward correctly before setting it down</li>
+                    <li>Optionally, download the <a href="https://play.google.com/store/apps/details?id=com.bluetoothcar.controller" target="_blank" rel="noopener">Bluetooth Car Controller app</a> if you'd like to drive the car manually alongside its obstacle-avoiding mode</li>
+                </ul>
+            </div>
+
+            <!-- Arduino Code -->
+            <div class="section">
+                <h2>ESP32 Code</h2>
+                <p>Below is the ESP32 code that reads the ultrasonic sensor and drives the motors accordingly.
+                    When an obstacle is detected, the car reverses and turns to clear it, then continues
+                    forward. No extra libraries are needed beyond the ESP32 board package.
+                </p>
+
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode()"><i class="fas fa-copy"></i> Copy</button>
+                    <pre>
+<code>
+#include "BluetoothSerial.h"
+
+BluetoothSerial SerialBT;
+
+/******************** ULTRASONIC PINS ********************/
+#define TRIG_PIN 5
+#define ECHO_PIN 18
+
+/******************** L293D MOTOR PINS ********************/
+
+// LEFT MOTOR
+#define IN1 19
+#define IN2 22
+
+// RIGHT MOTOR
+#define IN3 23
+#define IN4 21
+
+// ENABLE PINS
+#define ENA 26
+#define ENB 25
+
+/******************** PWM CHANNELS ********************/
+#define CH_LEFT  0
+#define CH_RIGHT 1
+
+/******************** SPEEDS ********************/
+
+// OBSTACLE MODE FORWARD SPEED
+#define OBSTACLE_FORWARD_SPEED 100
+
+// BLUETOOTH MODE FORWARD SPEED
+#define BT_FORWARD_SPEED 255
+
+// TURN SPEED
+#define TURN_SPEED 255
+
+#define OBSTACLE_DISTANCE 20
+
+/******************** BLUETOOTH ********************/
+char command;
+
+unsigned long lastBTCommand = 0;
+
+bool bluetoothMode = false;
+
+// RETURN TO AUTO MODE AFTER 10 SEC
+#define BT_TIMEOUT 10000
+
+bool btRestarted = false;
+
+long distanceCM;
+
+/******************** SETUP ********************/
+void setup() {
+
+  Serial.begin(115200);
+
+  // START BLUETOOTH
+  SerialBT.begin("ESP32_ROBOT");
+
+  // ULTRASONIC
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+
+  // MOTOR PINS
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  // PWM
+  ledcSetup(CH_LEFT, 1000, 8);
+  ledcAttachPin(ENA, CH_LEFT);
+
+  ledcSetup(CH_RIGHT, 1000, 8);
+  ledcAttachPin(ENB, CH_RIGHT);
+
+  stopMotors();
+
+  Serial.println("Robot Started");
+}
+
+/******************** LOOP ********************/
+void loop() {
+
+  /******************** BLUETOOTH RECONNECT FIX ********************/
+  if (!SerialBT.hasClient() && !btRestarted) {
+
+    btRestarted = true;
+
+    Serial.println("Restarting Bluetooth...");
+
+    SerialBT.end();
+
+    delay(500);
+
+    SerialBT.begin("ESP32_ROBOT");
+  }
+
+  if (SerialBT.hasClient()) {
+
+    btRestarted = false;
+  }
+
+  /******************** BLUETOOTH CONTROL ********************/
+  if (SerialBT.available()) {
+
+    command = SerialBT.read();
+
+    bluetoothMode = true;
+
+    lastBTCommand = millis();
+
+    Serial.print("BT Command: ");
+    Serial.println(command);
+
+    stopMotors();
+
+    delay(100);
+
+    // ---------- FORWARD ----------
+    if (command == 'F') {
+
+      bluetoothForward();
+    }
+
+    // ---------- BACKWARD ----------
+    else if (command == 'B') {
+
+      moveBackward();
+    }
+
+    // ---------- LEFT ----------
+    else if (command == 'L') {
+
+      turnLeft();
+    }
+
+    // ---------- RIGHT ----------
+    else if (command == 'R') {
+
+      turnRight();
+    }
+
+    // ---------- STOP ----------
+    else if (command == 'S') {
+
+      stopMotors();
+    }
+  }
+
+  /******************** RETURN TO AUTO MODE ********************/
+  if (bluetoothMode &&
+      millis() - lastBTCommand > BT_TIMEOUT) {
+
+    bluetoothMode = false;
+
+    stopMotors();
+
+    Serial.println("Obstacle Avoidance Mode");
+  }
+
+  /******************** OBSTACLE AVOIDANCE MODE ********************/
+  if (!bluetoothMode) {
+
+    obstacleAvoidance();
+  }
+}
+
+/******************** OBSTACLE AVOID ********************/
+void obstacleAvoidance() {
+
+  distanceCM = getDistance();
+
+  Serial.print("Distance: ");
+  Serial.println(distanceCM);
+
+  // ---------- PATH CLEAR ----------
+  if (distanceCM > OBSTACLE_DISTANCE) {
+
+    moveForward();
+  }
+
+  // ---------- OBSTACLE ----------
+  else {
+
+    stopMotors();
+
+    delay(300);
+
+    // ---------- LEFT ----------
+    Serial.println("LEFT");
+
+    turnLeft();
+
+    delay(1000);
+
+    stopMotors();
+
+    delay(200);
+
+    distanceCM = getDistance();
+
+    Serial.print("Left Distance: ");
+    Serial.println(distanceCM);
+
+    // ---------- STILL BLOCKED ----------
+    if (distanceCM <= OBSTACLE_DISTANCE) {
+
+      Serial.println("RIGHT");
+
+      turnRight();
+
+      delay(2000);
+
+      stopMotors();
+
+      delay(200);
+    }
+  }
+}
+
+/******************** DISTANCE FUNCTION ********************/
+long getDistance() {
+
+  digitalWrite(TRIG_PIN, LOW);
+
+  delayMicroseconds(2);
+
+  digitalWrite(TRIG_PIN, HIGH);
+
+  delayMicroseconds(10);
+
+  digitalWrite(TRIG_PIN, LOW);
+
+  long duration = pulseIn(ECHO_PIN, HIGH, 30000);
+
+  if (duration == 0)
+    return 999;
+
+  return duration * 0.034 / 2;
+}
+
+/******************** AUTO MODE FORWARD ********************/
+void moveForward() {
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  // OBSTACLE MODE SPEED
+  ledcWrite(CH_LEFT, OBSTACLE_FORWARD_SPEED);
+  ledcWrite(CH_RIGHT, OBSTACLE_FORWARD_SPEED);
+}
+
+/******************** BLUETOOTH FORWARD ********************/
+void bluetoothForward() {
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  // BLUETOOTH SPEED
+  ledcWrite(CH_LEFT, BT_FORWARD_SPEED);
+  ledcWrite(CH_RIGHT, BT_FORWARD_SPEED);
+}
+
+/******************** BACKWARD ********************/
+void moveBackward() {
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+
+  ledcWrite(CH_LEFT, BT_FORWARD_SPEED);
+  ledcWrite(CH_RIGHT, BT_FORWARD_SPEED);
+}
+
+/******************** LEFT ********************/
+void turnLeft() {
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  ledcWrite(CH_LEFT, TURN_SPEED);
+  ledcWrite(CH_RIGHT, TURN_SPEED);
+}
+
+/******************** RIGHT ********************/
+void turnRight() {
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+
+  ledcWrite(CH_LEFT, TURN_SPEED);
+  ledcWrite(CH_RIGHT, TURN_SPEED);
+}
+
+/******************** STOP ********************/
+void stopMotors() {
+
+  ledcWrite(CH_LEFT, 0);
+  ledcWrite(CH_RIGHT, 0);
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}</code>
+                    </pre>
+
+                </div><br><br><br><br>
+
+            </div>
+
+
+        </main>
+    </div>
+
+    <script>
+        function copyCode() {
+            const code = document.querySelector('.code-block code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                }, 2000);
+            });
+        }
+    </script>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col col-brand">
+                <img src="logo.PNG" alt="Nextgen Pro Logo"
+                    style="height: 50px; width: auto; border-radius: 4px; margin-bottom: 15px;">
+                <p>Empowering makers with high-quality Arduino and robotics tutorials.</p>
+            </div>
+            <div class="footer-col col-contact">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-envelope"></i>info@nextgenpro.in</p>
+                <p><i class="fas fa-map-marker-alt"></i>metro pillar 509,near Palarivattom,Ernakulam,682025</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nextgen Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

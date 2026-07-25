@@ -289,6 +289,10 @@
             background: linear-gradient(135deg, #1e4d3a, #2a7a56);
         }
 
+        .card-obstacle-avoider {
+            background: linear-gradient(135deg, #5c2020, #963535);
+        }
+
         .card-body {
             padding: 24px;
             flex: 1;
@@ -579,6 +583,7 @@
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="arm.html">Robotic Arm</a></li>
                 <li><a href="otto.html">Otto Robot</a></li>
+                <li><a href="car.html">Obstacle Avoiding Car</a></li>
             </ul>
         </nav>
     </header>
@@ -600,7 +605,7 @@
     <!-- Stats Strip -->
     <div class="stats">
         <div class="stats-inner">
-            <div class="stat-item"><span>2+</span>
+            <div class="stat-item"><span>3</span>
                 <p>Open Source Projects</p>
             </div>
             <div class="stat-item"><span>6-DOF</span>
@@ -624,6 +629,22 @@
         </div>
         <div class="projects-grid">
 
+            <!-- Otto Robot Card -->
+            <article class="project-card">
+                <div class="card-img-placeholder card-otto">🤖</div>
+                <div class="card-body">
+                    <div class="card-tag">Beginner Friendly</div>
+                    <h3>Otto Biped Robot</h3>
+                    <p>An opensource, Arduino-compatible walking biped robot — perfect for learning STEAM skills. 3D
+                        print 6 parts, assemble the servos, and bring your robot to life.</p>
+                    <div class="card-meta">
+                        <span><i class="fas fa-microchip"></i> Arduino</span>
+                        <span><i class="fas fa-cube"></i> 3D Printed</span>
+                        <span><i class="fas fa-walking"></i> Biped</span>
+                    </div>
+                    <a href="otto.html" class="card-link"><i class="fas fa-arrow-right"></i> View Tutorial</a>
+                </div>
+            </article>
             <!-- Robot Arm Card -->
             <article class="project-card">
                 <div class="card-img-placeholder card-arm">🦾</div>
@@ -641,23 +662,22 @@
                 </div>
             </article>
 
-            <!-- Otto Robot Card -->
+            <!-- Obstacle Avoiding Car -->
             <article class="project-card">
-                <div class="card-img-placeholder card-otto">🤖</div>
+                <div class="card-img-placeholder card-obstacle-avoider">🚗</div>
                 <div class="card-body">
-                    <div class="card-tag">Beginner Friendly</div>
-                    <h3>Otto Biped Robot</h3>
-                    <p>An opensource, Arduino-compatible walking biped robot — perfect for learning STEAM skills. 3D
-                        print 6 parts, assemble the servos, and bring your robot to life.</p>
+                    <div class="card-tag">Intermediate</div>
+                    <h3>Obstacle Avoiding Car</h3>
+                    <p>Build an autonomous obstacle avoiding car controlled by an ultrasonic sensor and micro servo.
+                        Includes chassis assembly, motor driver wiring, and obstacle avoidance logic.</p>
                     <div class="card-meta">
-                        <span><i class="fas fa-microchip"></i> Arduino</span>
-                        <span><i class="fas fa-cube"></i> 3D Printed</span>
-                        <span><i class="fas fa-walking"></i> Biped</span>
+                        <span><i class="fas fa-microchip"></i> Arduino Nano</span>
+                        <span><i class="fas fa-car"></i> 2WD Chassis</span>
+                        <span><i class="fas fa-rss"></i> Ultrasonic Sensor</span>
                     </div>
-                    <a href="otto.html" class="card-link"><i class="fas fa-arrow-right"></i> View Tutorial</a>
+                    <a href="car.html" class="card-link"><i class="fas fa-arrow-right"></i> View Tutorial</a>
                 </div>
             </article>
-
         </div>
     </section>
 
